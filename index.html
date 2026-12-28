@@ -40,7 +40,11 @@ header{background:linear-gradient(#122436,#0e1c2a);border-bottom:1px solid #4050
 .divider{width:1px;height:20px;background:#3b5061;display:inline-block}
 .goal{gap:5px;color:#d2dce3;font-weight:600}
 .goal svg{color:var(--gold);margin-right:3px}
-nav{justify-self:end;gap:7px}
+nav{justify-self:end;gap:14px}
+.navtools{display:flex;align-items:center;gap:7px}
+.localplay{flex:none;gap:8px;height:40px;padding:0 14px;border-radius:10px;font-size:.96rem;font-weight:750;white-space:nowrap;color:#ffda83;background:linear-gradient(#ffc54e21,#ffc54e0f);border:1px solid #ffc45e9c;box-shadow:0 2px 5px #0314224d}
+.localplay:hover{background:#ffc54e29}
+.localplay .icon{width:21px;height:21px}
 .help,.iconbtn{gap:9px;color:#d4e0e7;border-radius:8px;height:40px;padding:0 10px}
 .help{font-size:.94rem;font-weight:650}
 .iconbtn{width:40px}
@@ -208,16 +212,35 @@ body:has(dialog[open]){overflow:hidden}
 .entry .avatar{width:32px;box-shadow:none}
 .entry b{display:block}
 .entry span{overflow-wrap:anywhere}
-.count{gap:6px}
-.count .btn{height:36px;padding:0 13px}
-.seats{margin-top:17px}
-.seat{gap:12px;padding:10px 0}
+.choosecount{margin:19px 0 13px}
+.count{gap:8px}
+.count .btn{height:44px;min-width:48px;padding:0 13px}
+.seats{padding:5px 0;border-block:1px solid #51677c}
+.seat{gap:14px;padding:8px 0}
 .seat .avatar{width:36px}
-.seat input{width:10px;flex:1;background:#0c2031;border-radius:7px;border:1px solid #476478;padding:9px}
+.seat input{width:10px;min-width:0;flex:1;background:#0c2031;border-radius:8px;border:1px solid #476478;padding:9px 12px;font-size:16px;height:44px}
 .seat .kind{width:104px;text-align:center;font-size:.88rem}
-.pass,.victory{text-align:center;padding:12px 0}
-.pass .avatar{width:88px;margin-bottom:10px}
+.setup .buttons .btn,.handoff .buttons .btn{height:49px}
+.victory{text-align:center;padding:12px 0}
+.handoff::backdrop{background-color:#102334;background-image:linear-gradient(#72afd00a 1px,transparent 1px),linear-gradient(90deg,#72afd00a 1px,transparent 1px),radial-gradient(ellipse at center,#204563,#102334 74%);background-size:26px 26px,26px 26px,auto;backdrop-filter:none}
+.handoff{width:min(385px,91vw);text-align:center;border-color:#55728a}
+.handoff .modalhead{justify-content:center;padding:17px 0}
+.handoff .modalhead h2{color:var(--gold);font-size:1rem;letter-spacing:.02em}
+.pass{padding:6px 0 0}
+.pass .avatar{width:clamp(64px,14dvh,106px);margin-bottom:16px}
+.pass .phone{display:none}
 .pass h2,.victory h2{justify-content:center;margin:5px 0;overflow-wrap:anywhere}
+.pass h2{font-size:clamp(1.6rem,7vw,2rem);line-height:1.15;display:block}
+.turninfo{display:inline-flex;align-items:center;gap:4px;color:#c5d7e3;margin-top:8px;font-size:.93rem;font-weight:650}
+.turninfo .icon{color:var(--gold);width:1em}
+@media(max-height:480px){
+  .handoff .body{padding:12px 20px 18px}
+  .handoff .modalhead{padding:8px 0}
+  .pass .avatar{width:52px;margin-bottom:4px}
+  .handoff .buttons{margin-top:10px}
+  .pass h2{font-size:1.45rem}
+  .turninfo{margin-top:2px}
+}
 .victory>.icon{width:62px;height:62px;margin-bottom:10px}
 .result{padding:14px 0;border-bottom:1px solid var(--line)}
 .result .info{overflow-wrap:anywhere}
@@ -245,7 +268,9 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:1140px){
   :root{--edge:22px}
   #game{grid-template-columns:minmax(0,1fr) 304px}
-  nav{gap:2px}
+  nav{gap:9px}
+  .navtools{gap:2px}
+  .localplay{padding:0 10px;font-size:.9rem;gap:6px}
   .help{padding:0 4px}
   .cost{gap:4px}
   .iconbtn{width:36px;padding:0}
@@ -271,15 +296,20 @@ body:has(dialog[open]){overflow:hidden}
 }
 @media(max-width:700px){
   :root{--edge:14px;--grid:13px}
-  .headbar{display:flex;gap:0;flex-wrap:wrap;justify-content:space-between;height:auto;padding:10px 0 6px}
+  .headbar{grid-template-columns:1fr auto;gap:4px 0;height:auto;padding:6px 0 9px}
   .brand{font-size:clamp(15px,4.65vw,22px);letter-spacing:-.8px;gap:6px}
   .brand img{width:1.6em}
-  nav{gap:2px}
-  nav button.iconbtn,nav .help{width:32px;height:34px;padding:3px}
+  nav{display:contents}
+  .navtools{grid-area:1/2;justify-self:end}
+  .localplay{grid-area:2/2;justify-self:end;height:40px;font-size:.87rem;gap:6px;padding:0 12px}
+  .localplay .icon{width:19px;height:19px}
+  nav button.iconbtn,nav .help{width:clamp(32px,9.7vw,42px);height:40px;padding:3px}
   nav .iconbtn .icon,nav .help .icon{width:19px;height:19px}
-  #round{width:100%;order:3;justify-content:center;font-size:.86rem;margin:8px 0 4px}
+  #round{grid-area:2/1;gap:10px;font-size:.86rem}
   #round .divider{height:15px}
   .goal span{display:inline}
+  .pass .phone{display:inline}
+  .pass .device{display:none}
   #game{display:flex;flex-direction:column;gap:19px;padding-top:15px}
   #game>section,#game>aside{width:100%}
   .players{display:contents}
@@ -294,7 +324,7 @@ body:has(dialog[open]){overflow:hidden}
   .trade{gap:3px}
   .wells{margin-top:6px;gap:3px}
   .controls{gap:7px}
-  .controls .btn{padding:0 7px;font-size:.88rem;height:36px;gap:4px}
+  .controls .btn{padding:0 7px;font-size:.88rem;height:44px;gap:4px}
   .controls .btn .icon{width:15px}
   .actionline{justify-content:flex-start;gap:4px;margin:0}
   .pips{font-size:.8rem}
@@ -338,6 +368,9 @@ body:has(dialog[open]){overflow:hidden}
   .heading{gap:6px}
 }
 @media(max-width:385px){
+  .goal span{display:none}
+  #round{gap:8px}
+  .localplay{padding:0 9px}
   .personal{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);padding:11px;gap:10px}
   .personal .avatar{width:29px}
   .personal .person{gap:6px}
@@ -755,6 +788,7 @@ globalThis.GameSave = (() => {
 'use strict';
 const $ = sel => document.querySelector(sel);
 const icons = {
+  players:'<circle cx="9" cy="7" r="3.5"/><path d="M2 20v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2M16 4a3.5 3.5 0 0 1 0 6.6M18 13.5a5 5 0 0 1 4 5V20"/>',
   book:'<path d="M12 6C9 4 6 3 2 4v15q5-1 10 2 5-3 10-2V4Q17 3 12 6v15"/>',
   history:'<path d="M3 5v5h5M3 10a9 9 0 1 1 1 7M12 7v6l4 2"/>',
   gear:'<circle cx="12" cy="12" r="3.5"/><path d="m10 2 4 0 .7 2.6 2 .9 2.4-1.1 2.3 3.5-1.7 1.8v3.8l1.7 2-2.3 3.6-2.4-.9-2 1-.7 2.8h-4l-.7-2.8-2-1-2.4.9-2.3-3.6 1.7-2V9.7L2.6 8 5 4.4l2.3 1.1 2-.9z"/>',
@@ -803,6 +837,8 @@ function machine(c,large=false){
 }
 const KEY='sparkworks_v1';
 let state, undo=[], view=0, tab='built', sound=true, automated, notices, handoff=false, config, trade, ctx;
+const cpuNames=['You','Rivet','Flynn','Pixel'];
+const playerName=i=>'Player '+(i+1);
 const dialog=$('#modal');
 const current=()=>state.players[state.turn];
 const mine=()=>state.players[view];
@@ -882,7 +918,8 @@ function startup(){
 }
 
 function drawNav(){
-  $('#nav').innerHTML=`<button data-do="help" class="help" title="How to play" aria-label="How to play">${ic('book')}<span>How to play</span></button><span class="divider"></span>${iconBtn('history','log','Game log')}${iconBtn(sound?'sound':'mute','sound',sound?'Mute sound':'Enable sound')}${iconBtn('gear','settings','Settings and new game')}`;
+  $('#nav').innerHTML=`<button data-do="multiplayer" class="localplay" title="Play with 2–4 people on one device">${ic('players')}Pass &amp; play</button>
+    <div class="navtools"><button data-do="help" class="help" title="How to play" aria-label="How to play">${ic('book')}<span>How to play</span></button><span class="divider"></span>${iconBtn('history','log','Game log')}${iconBtn(sound?'sound':'mute','sound',sound?'Mute sound':'Enable sound')}${iconBtn('gear','settings','Settings and new game')}</div>`;
 }
 function draw(){
   drawNav();
@@ -969,6 +1006,8 @@ function player(i){
 }
 function help(){
   show('How to play',`<div class="tip">${ic('trophy')}<span>Reach 20 points to start the final round. The highest score after everyone has taken the same number of turns wins.</span></div>
+  <h3>Share one phone</h3>
+  <p>Choose <b>Pass &amp; play</b> for 2–4 people. After <b>End turn</b>, hand the phone to the player shown. They tap <b>Start turn</b> to see their workshop. For a mix of people and computers, use <b>Settings → New game</b>.</p>
   <h3>Take two actions each turn</h3>
   <p>Mix or repeat these actions, then select <b>End turn</b>. Undo is available until you end your turn.</p>
   <ul class="guide">
@@ -994,21 +1033,61 @@ function historyLog(){
 function settings(){
   show('Settings',`<div class="row"><strong>Sound effects</strong>${button('toggle',ic(sound?'sound':'mute')+(sound?'On':'Off'),'secondary')}</div>
     <p class="saved">${canSave?"Your game saves automatically in this browser.":saveWarning}</p>
-    <div class="buttons">${button('new','New game','primary')}</div><div class="buttons">${button('close','Back to game','secondary')}</div>`);
+    <div class="buttons">${button('multiplayer',ic('players')+'Pass &amp; play','primary')}</div>
+    <div class="buttons">${button('new','New game','secondary')}</div><div class="buttons">${button('close','Back to game','secondary')}</div>`);
+}
+function openSetup(localOnly){
+  const players=localOnly?state.players.filter(p=>!p.bot):state.players;
+  const seats=Array.from({length:4},(_,i)=>{
+    const previous=players[i];
+    const bot=!localOnly&&(previous?.bot??true);
+    const name=previous?.name || (bot?cpuNames[i]:playerName(i));
+    return {name,bot};
+  });
+  config={localOnly,seats,count:Math.max(2,players.length)};
+  configure();
+}
+function lineup(){
+  return config.seats.slice(0,config.count);
 }
 function configure(){
-  const locals=config.filter(seat=>!seat.bot).length;
-  if(locals>1&&config[0].name==='You')config[0].name='Player 1';
-  const seats=config.map(({name,bot},i)=>`<div class="seat">${face(i)}<input type="text" maxlength="16" value="${escapeHTML(name)}" aria-label="Player ${i+1} name" placeholder="Player ${i+1}">${i?button('type:'+i,bot?'Computer':'Local','secondary kind'):'<span class="kind">Local</span>'}</div>`).join('');
-  show('New game',`<p>Play against the computer or pass this device between players. Click a player type to change it.</p>
-    <div class="row"><strong>Players</strong><div class="count">${[2,3,4].map(n=>button('count:'+n,n,n===config.length?'primary':'secondary')).join('')}</div></div>
-    <div class="seats">${seats}</div><div class="buttons">${button('start','Start game','primary')}</div><p class="sub">Starting a new game replaces this match.</p>`,'setup');
+  const {localOnly,count}=config, players=lineup();
+  const locals=players.filter(p=>!p.bot).length;
+  if(locals>1&&players[0].name==='You')players[0].name=playerName(0);
+  const seats=players.map(({name,bot},i)=>{
+    const kind=i?button('type:'+i,bot?'Computer':'Local','secondary kind'):'<span class="kind">Local</span>';
+    return `<div class="seat">${face(i)}<input type="text" maxlength="16" value="${escapeHTML(name)}" aria-label="Player ${i+1} name" placeholder="Player ${i+1}" autocomplete="off" spellcheck="false">${localOnly?'':kind}</div>`;
+  }).join('');
+  const counts=[2,3,4].map(n=>`<button type="button" data-do="count:${n}" class="btn ${n===count?'primary':'secondary'}" aria-label="${n} players" aria-pressed="${n===count}">${n}</button>`).join('');
+  show(localOnly?'Pass & play':'New game',`<p>${localOnly?'Share one phone. Take two actions, end your turn and pass it to the next player.':'Tap a player type to switch between a local player and the computer.'}</p>
+    <div class="row choosecount"><strong>Players</strong><div class="count" role="group" aria-label="Number of players">${counts}</div></div>
+    <div class="seats">${seats}</div><div class="buttons">${button('start',ic('play')+'Start game','primary')}</div>
+    ${localOnly?'<p class="sub">Play in the order shown. Tap a name to edit it.</p>':''}`,'setup');
 }
 function names(){
-  dialog.querySelectorAll('input').forEach((el,i)=>{config[i].name=el.value.trim()||'Player '+(i+1)});
+  dialog.querySelectorAll('input').forEach((el,i)=>{config.seats[i].name=el.value.trim()||playerName(i)});
+}
+function requestStart(){
+  names();
+  if(!state.over&&(state.log.length||state.round>1||state.turn>0)){
+    show('Replace this match?',`<p>Starting a new game will erase the current match and its saved progress.</p>
+      <div class="buttons">${button('cancelReplace','Go back','secondary')}${button('replace','Replace game','primary')}</div>`);
+  }else startMatch();
+}
+function startMatch(){
+  clearTimeout(automated);
+  state=Engine.create(lineup());
+  tab='built';handoff=false;view=0;undo=[];
+  save();close();draw();window.scrollTo?.(0,0);
+  note('New game · '+mine().name+' to play');
 }
 function pass(){
-  show('Next turn',`<div class="pass">${face(view)}<p>Pass the device to</p><h2>${escapeHTML(mine().name)}</h2></div><div class="buttons">${button('ready','Start turn','primary')}</div>`,'',true);
+  const name=escapeHTML(mine().name);
+  show(state.finalRound?'Final round':'Round '+state.round,`<div class="pass">${face(view)}
+    <p>Pass the <span class="device">device</span><span class="phone">phone</span> to</p><h2>${name}</h2>
+    <span class="turninfo">${ic('bolt')} 2 actions</span></div>
+    <div class="buttons">${button('ready','Start turn'+ic('arrow'),'primary')}</div>`,'handoff',true);
+  dialog.setAttribute('aria-label','Pass to '+mine().name);
 }
 function results(){
   const won=state.winners.length===1;
@@ -1086,7 +1165,7 @@ document.addEventListener('click',e=>{
     startup();
     return;
   }
-  if(stale())return;
+  if(stale()||(handoff&&key!=='ready'))return;
   switch(key){
     case 'close':close();break;
     case 'tab':tab=val;save(true);draw();break;
@@ -1097,15 +1176,21 @@ document.addEventListener('click',e=>{
     case 'card':details(i);break;
     case 'player':player(i);break;
     case 'results':results();break;
-    case 'new':config=state.players.map(({name,bot})=>({name,bot}));configure();break;
-    case 'count':names();config=config.slice(0,i);while(config.length<i)config.push({name:['You','Rivet','Flynn','Pixel'][config.length],bot:true});configure();break;
-    case 'type':names();config[i].bot=!config[i].bot;
-      if(config[i].name===['You','Rivet','Flynn','Pixel'][i]&&!config[i].bot)config[i].name='Player '+(i+1);
-      if(config[i].name==='Player '+(i+1)&&config[i].bot)config[i].name=['You','Rivet','Flynn','Pixel'][i];
+    case 'multiplayer':openSetup(true);break;
+    case 'new':openSetup(false);break;
+    case 'count':names();config.count=i;configure();break;
+    case 'type':{
+      names();
+      const seat=config.seats[i];
+      seat.bot=!seat.bot;
+      if(!seat.bot&&seat.name===cpuNames[i])seat.name=playerName(i);
+      if(seat.bot&&seat.name===playerName(i))seat.name=cpuNames[i];
       configure();break;
-    case 'start':
-      names();clearTimeout(automated);state=Engine.create(config);tab='built';handoff=false;view=0;undo=[];save();close();draw();note('New game · '+mine().name+' to play');break;
-    case 'ready':handoff=false;save();close();draw();break;
+    }
+    case 'start':requestStart();break;
+    case 'cancelReplace':configure();break;
+    case 'replace':startMatch();break;
+    case 'ready':if(handoff){handoff=false;save();close();draw();window.scrollTo?.(0,0)}break;
     case 'undo':if(active()&&undo.length){state=undo.pop();tab=state.returnTab;delete state.returnTab;save();draw();note('Action undone');clickSound()}break;
     case 'take':if(active()&&energy(mine()).length===8)note('Storage full. Build or exchange instead.');else if(active())action({type:key,index:i});break;
     case 'build':case 'reserve':if(active())action({type:key,id:i});break;
